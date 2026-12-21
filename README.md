@@ -13,12 +13,14 @@ After changing the extension, reload it from the extensions page and refresh the
 
 ## Screenshots
 
-<!-- Add screenshots in a screenshots/ folder and reference them here. Example:
-![SideView overview](screenshots/overview.png)
--->
+### Description
+![Description tab](screenshots/description.png)
 
-To add a screenshot, place the image in `screenshots/` and use:
+### Comments
+![Comments tab](screenshots/comments.png)
 
-```md
-![SideView overview](screenshots/overview.png)
-```
+### Live Chat
+![Live Chat tab](screenshots/live%20chat.png)
+
+### Recommended
+![Recommended tab](screenshots/recommended.png)
