@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YouTube SideView</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <img src="../icons/icon48.png" width="32" height="32" alt="" />
+      <div>
+        <h1>YouTube SideView</h1>
+        <p class="version">v<span id="version">1.0.0</span> &middot; Customizable sidebar</p>
+      </div>
+    </header>
+
+    <section class="status" id="status" aria-live="polite">
+      <span class="dot" id="dot"></span>
+      <div>
+        <p class="status-title" id="status-title">Checking current tab…</p>
+        <p class="status-detail" id="status-detail"></p>
+      </div>
+    </section>
+
+    <label class="setting" for="enable-toggle">
+      <span class="setting-text">
+        <span class="setting-title">Enable SideView</span>
+        <span class="setting-subtitle">Show the two-column watch layout</span>
+      </span>
+      <input type="checkbox" id="enable-toggle" role="switch" />
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+
+    <section class="settings" aria-label="SideView settings">
+      <h2>Layout &amp; behavior</h2>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="width-range">Sidebar width</label>
+          <output id="width-value" for="width-range">35%</output>
+        </div>
+        <input type="range" id="width-range" min="20" max="60" step="1" value="35" />
+        <p class="hint">Drag the sidebar edge to resize, or double-click it to reset.</p>
+      </div>
+
+      <label class="row" for="collapse-toggle">
+        <span class="row-text">
+          <span class="row-title">Collapse sidebar</span>
+          <span class="row-subtitle">Keep a compact expandable rail</span>
+        </span>
+        <input type="checkbox" id="collapse-toggle" class="check" />
+      </label>
+
+      <div class="field">
+        <label for="default-tab">Default tab</label>
+        <select id="default-tab">
+          <option value="description">Description</option>
+          <option value="comments">Comments</option>
+          <option value="chat">Live Chat</option>
+          <option value="recommended">Recommended</option>
+        </select>
+      </div>
+
+      <label class="row" for="remember-last-tab">
+        <span class="row-text">
+          <span class="row-title">Reopen last used tab</span>
+          <span class="row-subtitle">Remember the tab instead of using the default</span>
+        </span>
+        <input type="checkbox" id="remember-last-tab" class="check" />
+      </label>
+
+      <div class="field">
+        <label for="theme-select">Sidebar theme</label>
+        <select id="theme-select">
+          <option value="system">Match YouTube / system</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </div>
+
+      <label class="row" for="shortcuts-toggle">
+        <span class="row-text">
+          <span class="row-title">Keyboard shortcuts</span>
+          <span class="row-subtitle">Alt+Shift+D/C/L/R tabs, Alt+Shift+S collapse</span>
+        </span>
+        <input type="checkbox" id="shortcuts-toggle" class="check" />
+      </label>
+
+      <button type="button" id="reset-settings" class="reset">Reset defaults</button>
+    </section>
+
+    <section class="note">
+      <p>
+        SideView keeps YouTube's native player, description, comments, live chat
+        and recommendations, arranged in tabs beside the video. Disable it any
+        time to restore YouTube's original layout.
+      </p>
+    </section>
+  </body>
+  <script src="../src/state.js"></script>
+  <script src="popup.js"></script>
+</html>

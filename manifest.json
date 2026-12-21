@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube SideView",
+  "version": "1.0.0",
+  "description": "Watch YouTube videos while browsing the description, comments, live chat and recommended videos in a customizable sidebar.",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "YouTube SideView",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "src/youtube-dom.js",
+        "src/state.js",
+        "src/navigation.js",
+        "src/layout.js",
+        "src/tabs.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/styles.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

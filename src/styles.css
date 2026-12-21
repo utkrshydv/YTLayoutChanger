@@ -1,0 +1,640 @@
+/* YouTube SideView - namespaced tokens, layout, tabs, scrolling and responsive rules.
+   All rules are scoped under data attributes so removing data-ysv-active restores YouTube.
+   !important is required to beat YouTube's higher-specificity Polymer styles. */
+
+html[data-ysv-page] {
+  --ysv-gap: 20px;
+  --ysv-sidebar-width: 35%;
+  --ysv-radius: 12px;
+  --ysv-tabbar-h: 48px;
+  --ysv-surface: #ffffff;
+  --ysv-raised: #f2f2f2;
+  --ysv-hover: rgba(0, 0, 0, 0.06);
+  --ysv-text: #0f0f0f;
+  --ysv-text-secondary: #606060;
+  --ysv-border: rgba(0, 0, 0, 0.1);
+  --ysv-accent: #065fd4;
+}
+
+html[data-ysv-page][dark] {
+  --ysv-surface: #0f0f0f;
+  --ysv-raised: #212121;
+  --ysv-hover: rgba(255, 255, 255, 0.09);
+  --ysv-text: #f1f1f1;
+  --ysv-text-secondary: #aaaaaa;
+  --ysv-border: rgba(255, 255, 255, 0.12);
+  --ysv-accent: #3ea6ff;
+}
+
+html[data-ysv-page][data-ysv-theme="dark"] {
+  --ysv-surface: #0f0f0f;
+  --ysv-raised: #212121;
+  --ysv-hover: rgba(255, 255, 255, 0.09);
+  --ysv-text: #f1f1f1;
+  --ysv-text-secondary: #aaaaaa;
+  --ysv-border: rgba(255, 255, 255, 0.12);
+  --ysv-accent: #3ea6ff;
+}
+
+html[data-ysv-page][dark][data-ysv-theme="light"],
+html[data-ysv-page][data-ysv-theme="light"] {
+  --ysv-surface: #ffffff;
+  --ysv-raised: #f2f2f2;
+  --ysv-hover: rgba(0, 0, 0, 0.06);
+  --ysv-text: #0f0f0f;
+  --ysv-text-secondary: #606060;
+  --ysv-border: rgba(0, 0, 0, 0.1);
+  --ysv-accent: #065fd4;
+}
+
+/* ---- Layout host: YouTube's #columns becomes a 65 / 35 (or custom) grid ---- */
+html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #columns {
+  display: grid !important;
+  grid-template-columns: var(--ysv-grid-columns, minmax(0, 65fr) minmax(0, 35fr)) !important;
+  column-gap: var(--ysv-gap) !important;
+  align-items: start !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-ysv-active="true"][data-ysv-collapsed="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #columns {
+  grid-template-columns: minmax(0, 1fr) 48px !important;
+}
+
+/* Left column: player + video metadata only (native width rules removed). */
+html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #primary {
+  flex: none !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 12px 0 0 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Let the player follow the left column width. YouTube computes the reserved
+   height from the player width, so no explicit height override is needed. */
+html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #player,
+html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #player-container-outer,
+html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #player-container,
+html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #player-container-inner {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+/* Right column: reused as the SideView sidebar host. */
+html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #secondary {
+  flex: none !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  position: sticky !important;
+  top: 68px !important;
+  height: calc(100vh - 84px) !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  background: var(--ysv-surface) !important;
+  border: 1px solid var(--ysv-border) !important;
+  border-radius: var(--ysv-radius) !important;
+}
+
+/* Stacked responsive layout when YouTube collapses to single-column/full-bleed. */
+html[data-ysv-active="true"] ytd-watch-flexy:is([is-single-column], [full-bleed-player]:not([theater])) #columns {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 16px 24px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-ysv-active="true"] ytd-watch-flexy:is([is-single-column], [full-bleed-player]:not([theater])) #secondary {
+  display: block !important;
+  position: relative !important;
+  top: auto !important;
+  flex: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: min(72vh, 640px) !important;
+  max-height: none !important;
+  margin: 12px 0 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  background: var(--ysv-surface) !important;
+  border: 1px solid var(--ysv-border) !important;
+  border-radius: var(--ysv-radius) !important;
+}
+
+html[data-ysv-active="true"][data-ysv-collapsed="true"] ytd-watch-flexy:is([is-single-column], [full-bleed-player]:not([theater])) #secondary {
+  height: 52px !important;
+  margin-top: 8px !important;
+}
+
+/* Native secondary content is hidden while the sidebar shell is mounted. */
+html[data-ysv-active="true"] #secondary > :not(.ysv-sidebar) {
+  display: none !important;
+}
+
+html[data-ysv-active="true"] #secondary > .ysv-sidebar {
+  position: relative !important;
+  z-index: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  color: var(--ysv-text);
+}
+
+/* ---- Sidebar tabs and panels ---- */
+.ysv-sidebar .ysv-tabbar {
+  display: flex;
+  flex: 0 0 var(--ysv-tabbar-h);
+  align-items: stretch;
+  gap: 2px;
+  height: var(--ysv-tabbar-h);
+  padding: 0 40px 0 8px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--ysv-border);
+  background: var(--ysv-surface);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  scroll-padding-right: 40px;
+}
+
+.ysv-sidebar .ysv-tabbar::-webkit-scrollbar {
+  display: none;
+}
+
+.ysv-sidebar .ysv-tab {
+  position: relative;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ysv-text-secondary);
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+}
+
+.ysv-sidebar .ysv-tab:hover {
+  color: var(--ysv-text);
+  background: var(--ysv-hover);
+}
+
+.ysv-sidebar .ysv-tab[aria-selected="true"] {
+  color: var(--ysv-accent);
+}
+
+.ysv-sidebar .ysv-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--ysv-accent);
+}
+
+.ysv-sidebar .ysv-tab:focus-visible,
+.ysv-sidebar .ysv-collapse-btn:focus-visible,
+.ysv-sidebar .ysv-resizer:focus-visible {
+  outline: 2px solid var(--ysv-accent);
+  outline-offset: -2px;
+}
+
+.ysv-sidebar .ysv-collapse-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: var(--ysv-tabbar-h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--ysv-border);
+  border-radius: 0;
+  background: var(--ysv-surface);
+  color: var(--ysv-text-secondary);
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  appearance: none;
+}
+
+.ysv-sidebar .ysv-collapse-btn:hover {
+  color: var(--ysv-text);
+  background: var(--ysv-hover);
+}
+
+.ysv-sidebar .ysv-resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 9;
+  width: 10px;
+  cursor: col-resize;
+  touch-action: none;
+  background: transparent;
+}
+
+.ysv-sidebar .ysv-resizer::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  bottom: 20%;
+  left: 2px;
+  width: 2px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background 0.12s ease;
+}
+
+.ysv-sidebar .ysv-resizer:hover::after,
+.ysv-sidebar .ysv-resizer:active::after,
+.ysv-sidebar .ysv-resizer:focus-visible::after {
+  background: var(--ysv-accent);
+}
+
+html[data-ysv-resizing="true"],
+html[data-ysv-resizing="true"] * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+
+/* Collapsed sidebar rail: keep only the expand button. */
+html[data-ysv-active="true"][data-ysv-collapsed="true"] #secondary > .ysv-sidebar {
+  align-items: center;
+}
+
+html[data-ysv-active="true"][data-ysv-collapsed="true"] .ysv-sidebar .ysv-tabbar,
+html[data-ysv-active="true"][data-ysv-collapsed="true"] .ysv-sidebar .ysv-panels,
+html[data-ysv-active="true"][data-ysv-collapsed="true"] .ysv-sidebar .ysv-resizer {
+  display: none !important;
+}
+
+html[data-ysv-active="true"][data-ysv-collapsed="true"] .ysv-sidebar .ysv-collapse-btn {
+  top: 8px;
+  left: 50%;
+  right: auto;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  transform: translateX(-50%);
+}
+
+.ysv-sidebar .ysv-panels {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ysv-sidebar .ysv-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ysv-sidebar .ysv-panel[hidden] {
+  display: none !important;
+}
+
+.ysv-sidebar .ysv-panel-scroll,
+html[data-ysv-active="true"] #secondary > #secondary-inner {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ysv-border) transparent;
+}
+
+.ysv-sidebar .ysv-panel-scroll {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ysv-sidebar .ysv-panel-scroll::-webkit-scrollbar,
+html[data-ysv-active="true"] #secondary > #secondary-inner::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ysv-sidebar .ysv-panel-scroll::-webkit-scrollbar-thumb,
+html[data-ysv-active="true"] #secondary > #secondary-inner::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: var(--ysv-border);
+}
+
+.ysv-sidebar [data-ysv-slot="description"] {
+  padding: 0 0 16px;
+}
+
+.ysv-sidebar [data-ysv-slot="comments"] {
+  padding: 0 12px 12px;
+}
+
+.ysv-sidebar .ysv-state {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px;
+  box-sizing: border-box;
+  text-align: center;
+  background: var(--ysv-surface);
+  color: var(--ysv-text-secondary);
+}
+
+.ysv-sidebar .ysv-state[hidden] {
+  display: none !important;
+}
+
+.ysv-state-title {
+  margin: 0;
+  color: var(--ysv-text);
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.ysv-state-body {
+  max-width: 280px;
+  margin: 0;
+  color: var(--ysv-text-secondary);
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.ysv-state-body[hidden] {
+  display: none !important;
+}
+
+.ysv-state-action {
+  margin-top: 4px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--ysv-accent);
+  color: #ffffff;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ysv-state-action[hidden] {
+  display: none !important;
+}
+
+.ysv-state[data-ysv-state-kind="loading"]::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--ysv-border);
+  border-top-color: var(--ysv-accent);
+  border-radius: 50%;
+  animation: ysv-spin 0.8s linear infinite;
+}
+
+@keyframes ysv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ysv-sidebar .ysv-state[data-ysv-state-kind="loading"]::before {
+    animation: none;
+  }
+}
+
+/* Native comments stay hidden in the left column until loaded/moved. */
+html[data-ysv-active="true"] #primary ytd-comments#comments {
+  display: none !important;
+}
+
+/* While comments lazy-load, keep them in their native DOM parent and CSS-dock them over the panel. */
+html[data-ysv-active="true"][data-ysv-comments="docking"] #primary ytd-comments#comments {
+  display: block !important;
+  position: fixed !important;
+  top: var(--ysv-dock-top, 0px) !important;
+  left: var(--ysv-dock-left, 0px) !important;
+  width: var(--ysv-dock-width, 0px) !important;
+  height: var(--ysv-dock-height, 0px) !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  box-sizing: border-box !important;
+  background: var(--ysv-surface) !important;
+  border-radius: 0 !important;
+  z-index: 0 !important;
+}
+
+/* Native description/comments hosted inside the sidebar. */
+html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="description"] > #description {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 12px 12px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+}
+
+html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="description"] #description-inner {
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Chaptered/structured descriptions: let expanders and chapter lists use the sidebar width. */
+html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="description"] #description-inline-expander,
+html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="description"] ytd-structured-description-content-renderer,
+html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="description"] ytd-macro-markers-list-renderer,
+html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="description"] ytd-horizontal-card-list-renderer {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="comments"] > ytd-comments#comments {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+
+/* Live chat and recommendations stay in YouTube's own DOM (never reparent the chat iframe). */
+html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="pending"], [data-ysv-tab="recommended"][data-ysv-related="native"], [data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) #secondary > #secondary-inner {
+  display: block !important;
+  position: absolute !important;
+  top: var(--ysv-tabbar-h) !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  z-index: 2 !important;
+}
+
+html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) #secondary > #secondary-inner {
+  overflow-y: hidden !important;
+}
+
+html[data-ysv-active="true"][data-ysv-tab="recommended"] #secondary > #secondary-inner > :not(#related) {
+  display: none !important;
+}
+
+html[data-ysv-active="true"][data-ysv-tab="chat"] #secondary > #secondary-inner > :not(#chat-container) {
+  display: none !important;
+}
+
+html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="pending"], [data-ysv-tab="recommended"][data-ysv-related="native"]) #secondary > #secondary-inner > #related {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 12px 12px 16px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="pending"], [data-ysv-tab="recommended"][data-ysv-related="native"]) #secondary > #secondary-inner > #related :is(yt-related-chip-cloud-renderer, ytd-feed-filter-chip-bar-renderer) {
+  margin-top: 0 !important;
+}
+
+html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="pending"], [data-ysv-tab="recommended"][data-ysv-related="native"]) #secondary > #secondary-inner > #related > ytd-watch-next-secondary-results-renderer {
+  display: flex !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) #secondary > #secondary-inner > #chat-container {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) #secondary > #secondary-inner > #chat-container > ytd-live-chat-frame#chat {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) #secondary > #secondary-inner > #chat-container > ytd-live-chat-frame#chat > iframe#chatframe {
+  flex: 1 1 auto !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+}
+
+/* A collapsed sidebar never shows the native chat/recommended overlay. */
+html[data-ysv-active="true"][data-ysv-collapsed="true"] #secondary > #secondary-inner#secondary-inner {
+  display: none !important;
+}

@@ -1,0 +1,12 @@
+# Project tracking and development-only files
+PROJECT_STATUS.md
+docs/
+scripts/
+
+# Local and temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
