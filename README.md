@@ -1,4 +1,4 @@
-# YouTube SideView
+# YouTube Layout Changer
 
 A Chrome extension that adds a tabbed sidebar to YouTube watch pages for the description, comments, live chat, and recommended videos.
 
