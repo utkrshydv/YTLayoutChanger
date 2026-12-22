@@ -11,6 +11,22 @@
   let generation = 0;
   let pendingAbort = null;
   let repairInFlight = false;
+  let theaterObserver = null;
+  let theaterTarget = null;
+
+  function observeTheater() {
+    const flexy = context?.isWatch ? YSV.dom.getWatchFlexy() : null;
+    if (flexy === theaterTarget) return;
+    theaterObserver?.disconnect();
+    theaterTarget = flexy;
+    if (!flexy) return;
+    if (!theaterObserver) {
+      theaterObserver = new MutationObserver(() => {
+        syncLayout();
+      });
+    }
+    theaterObserver.observe(flexy, { attributes: true, attributeFilter: ['theater'] });
+  }
 
   function updateStatus() {
     if (!context) return;
@@ -27,7 +43,7 @@
   async function syncLayout() {
     if (!settings || !context) return;
 
-    const wantLayout = !!settings.enabled && context.isWatch;
+    const wantLayout = !!settings.enabled && context.isWatch && !YSV.dom.isTheaterMode();
     const gen = ++generation;
 
     if (pendingAbort) {
@@ -57,6 +73,12 @@
     }
 
     if (gen !== generation || !settings.enabled || !context || !context.isWatch) return;
+    observeTheater();
+    if (YSV.dom.isTheaterMode()) {
+      YSV.layout.restore();
+      updateStatus();
+      return;
+    }
 
     const applied = YSV.layout.apply(settings);
     if (!applied) {
@@ -88,6 +110,7 @@
       delete root.dataset.ysvVideoId;
     }
 
+    observeTheater();
     syncLayout();
     updateStatus();
 
@@ -98,6 +121,7 @@
 
   function needsRepair() {
     if (!settings || !context || !context.isWatch || !settings.enabled) return false;
+    if (YSV.dom.isTheaterMode()) return YSV.layout.isActive();
     if (!YSV.layout.isActive()) return true;
 
     const flexy = YSV.dom.getWatchFlexy();
@@ -143,7 +167,8 @@
     settings = await YSV.state.getSettings();
     YSV.state.onSettingsChanged((next) => {
       settings = next;
-      syncLayout();
+      observeTheater();
+    syncLayout();
       updateStatus();
     });
     await syncLayout();

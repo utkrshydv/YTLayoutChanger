@@ -61,6 +61,10 @@
     return document.querySelector('ytd-watch-flexy:not([hidden])') || document.querySelector(SELECTORS.watchFlexy);
   }
 
+  function isTheaterMode() {
+    return !!getWatchFlexy()?.hasAttribute('theater');
+  }
+
   function isWatchPath() {
     return location.pathname === '/watch' || location.pathname.startsWith('/live/');
   }
@@ -121,6 +125,7 @@
     q,
     qa,
     getWatchFlexy,
+    isTheaterMode,
     isWatchPath,
     isWatchPage,
     getVideoId,

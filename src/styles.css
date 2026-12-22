@@ -48,7 +48,7 @@ html[data-ysv-page][data-ysv-theme="light"] {
 }
 
 /* ---- Layout host: YouTube's #columns becomes a 65 / 35 (or custom) grid ---- */
-html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #columns {
+html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):not([full-bleed-player]):not([theater]) #columns {
   display: grid !important;
   grid-template-columns: var(--ysv-grid-columns, minmax(0, 65fr) minmax(0, 35fr)) !important;
   column-gap: var(--ysv-gap) !important;
@@ -61,12 +61,12 @@ html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([fu
   box-sizing: border-box !important;
 }
 
-html[data-ysv-active="true"][data-ysv-collapsed="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #columns {
-  grid-template-columns: minmax(0, 1fr) 48px !important;
+html[data-ysv-active="true"][data-ysv-collapsed="true"] ytd-watch-flexy:not([is-single-column]):not([full-bleed-player]):not([theater]) #columns {
+  grid-template-columns: minmax(0, 1fr) 44px !important;
 }
 
 /* Left column: player + video metadata only (native width rules removed). */
-html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #primary {
+html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):not([full-bleed-player]):not([theater]) #primary {
   flex: none !important;
   width: auto !important;
   max-width: none !important;
@@ -78,17 +78,17 @@ html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([fu
 
 /* Let the player follow the left column width. YouTube computes the reserved
    height from the player width, so no explicit height override is needed. */
-html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #player,
-html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #player-container-outer,
-html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #player-container,
-html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #player-container-inner {
+html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):not([full-bleed-player]):not([theater]) #player,
+html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):not([full-bleed-player]):not([theater]) #player-container-outer,
+html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):not([full-bleed-player]):not([theater]) #player-container,
+html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):not([full-bleed-player]):not([theater]) #player-container-inner {
   width: 100% !important;
   max-width: none !important;
   min-width: 0 !important;
 }
 
 /* Right column: reused as the SideView sidebar host. */
-html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([full-bleed-player]), [theater]) #secondary {
+html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):not([full-bleed-player]):not([theater]) #secondary {
   flex: none !important;
   width: auto !important;
   max-width: none !important;
@@ -106,8 +106,18 @@ html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):is(:not([fu
   border-radius: var(--ysv-radius) !important;
 }
 
+html[data-ysv-active="true"][data-ysv-collapsed="true"] ytd-watch-flexy:not([is-single-column]):not([full-bleed-player]):not([theater]) #secondary {
+  width: 44px !important;
+  height: 44px !important;
+  margin: 12px 0 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  overflow: visible !important;
+}
+
 /* Stacked responsive layout when YouTube collapses to single-column/full-bleed. */
-html[data-ysv-active="true"] ytd-watch-flexy:is([is-single-column], [full-bleed-player]:not([theater])) #columns {
+html[data-ysv-active="true"] ytd-watch-flexy:not([theater]):is([is-single-column], [full-bleed-player]) #columns {
   display: flex !important;
   flex-direction: column !important;
   align-items: stretch !important;
@@ -119,7 +129,7 @@ html[data-ysv-active="true"] ytd-watch-flexy:is([is-single-column], [full-bleed-
   box-sizing: border-box !important;
 }
 
-html[data-ysv-active="true"] ytd-watch-flexy:is([is-single-column], [full-bleed-player]:not([theater])) #secondary {
+html[data-ysv-active="true"] ytd-watch-flexy:not([theater]):is([is-single-column], [full-bleed-player]) #secondary {
   display: block !important;
   position: relative !important;
   top: auto !important;
@@ -138,9 +148,14 @@ html[data-ysv-active="true"] ytd-watch-flexy:is([is-single-column], [full-bleed-
   border-radius: var(--ysv-radius) !important;
 }
 
-html[data-ysv-active="true"][data-ysv-collapsed="true"] ytd-watch-flexy:is([is-single-column], [full-bleed-player]:not([theater])) #secondary {
-  height: 52px !important;
-  margin-top: 8px !important;
+html[data-ysv-active="true"][data-ysv-collapsed="true"] ytd-watch-flexy:not([theater]):is([is-single-column], [full-bleed-player]) #secondary {
+  width: 44px !important;
+  height: 44px !important;
+  margin: 8px 0 0 auto !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  overflow: visible !important;
 }
 
 /* Native secondary content is hidden while the sidebar shell is mounted. */
@@ -293,9 +308,12 @@ html[data-ysv-resizing="true"] * {
   user-select: none !important;
 }
 
-/* Collapsed sidebar rail: keep only the expand button. */
+/* Collapsed sidebar: compact floating circle at the top. */
 html[data-ysv-active="true"][data-ysv-collapsed="true"] ytd-watch-flexy #secondary > .ysv-sidebar {
   align-items: center;
+  justify-content: center;
+  width: 44px !important;
+  height: 44px !important;
 }
 
 html[data-ysv-active="true"][data-ysv-collapsed="true"] .ysv-sidebar .ysv-tabbar,
@@ -306,14 +324,17 @@ html[data-ysv-active="true"][data-ysv-collapsed="true"] .ysv-sidebar .ysv-resize
 }
 
 html[data-ysv-active="true"][data-ysv-collapsed="true"] .ysv-sidebar .ysv-collapse-btn {
-  top: 8px;
-  left: 50%;
+  position: relative;
+  top: auto;
+  left: auto;
   right: auto;
-  width: 32px;
-  height: 32px;
-  border: 0;
-  border-radius: 8px;
-  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ysv-border);
+  border-radius: 999px;
+  background: var(--ysv-surface);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+  transform: none;
 }
 
 .ysv-sidebar .ysv-panels {
