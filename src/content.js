@@ -10,6 +10,7 @@
   let context = null;
   let generation = 0;
   let pendingAbort = null;
+  let repairInFlight = false;
 
   function updateStatus() {
     if (!context) return;
@@ -95,8 +96,48 @@
     );
   }
 
+  function needsRepair() {
+    if (!settings || !context || !context.isWatch || !settings.enabled) return false;
+    if (!YSV.layout.isActive()) return true;
+
+    const flexy = YSV.dom.getWatchFlexy();
+    const secondary = flexy?.querySelector('#secondary') || document.querySelector(YSV.dom.SELECTORS.secondary);
+    const sidebar = YSV.layout.getSidebar();
+    if (!sidebar || !sidebar.isConnected || !secondary || sidebar.parentElement !== secondary) return true;
+    if (!YSV.tabs?.isMounted?.()) return true;
+    if (!sidebar.querySelector('.ysv-tabbar') || !sidebar.querySelector('.ysv-panels')) return true;
+
+    const panel = sidebar.querySelector('.ysv-panel:not([hidden])');
+    if (!panel) return true;
+    if (panel.querySelector('.ysv-state:not([hidden])')) return false;
+
+    const tab = panel.dataset.ysvPanel;
+    if (tab === 'description') {
+      const desc = panel.querySelector('[data-ysv-slot="description"] #description');
+      return !desc || !(desc.innerText || desc.textContent || '').trim();
+    }
+    if (tab === 'comments') {
+      const cm = panel.querySelector('[data-ysv-slot="comments"] ytd-comments#comments');
+      return !!cm && !(cm.innerText || cm.textContent || '').trim();
+    }
+    return false;
+  }
+
+  async function repairIfNeeded() {
+    if (repairInFlight || !needsRepair()) return;
+    repairInFlight = true;
+    try {
+      await syncLayout();
+    } catch (err) {
+      console.warn('[SideView] Layout repair failed', err);
+    } finally {
+      repairInFlight = false;
+    }
+  }
+
   YSV.navigation.onChange(applyContext);
   YSV.navigation.start();
+  setInterval(repairIfNeeded, 500);
 
   (async () => {
     settings = await YSV.state.getSettings();

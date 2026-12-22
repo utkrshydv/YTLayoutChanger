@@ -5,6 +5,7 @@
   let started = false;
   let lastKey = null;
   let debounceTimer = null;
+  let pendingForce = false;
   let pollTimer = null;
   const listeners = new Set();
 
@@ -31,14 +32,19 @@
     }
   }
 
-  function schedule(delay = 120) {
+  function schedule(delay = 120, force = false) {
+    pendingForce = pendingForce || force;
     clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => emit(computeContext()), delay);
+    debounceTimer = setTimeout(() => {
+      const shouldForce = pendingForce;
+      pendingForce = false;
+      emit(computeContext(), shouldForce);
+    }, delay);
   }
 
-  function onNavigateEvent() {
+  function onNavigateEvent(event) {
     // yt-navigate-finish can fire before ytd-watch-flexy is stamped on cold loads.
-    schedule(150);
+    schedule(150, event?.type === 'yt-navigate-finish');
   }
 
   function start() {
@@ -66,6 +72,7 @@
     window.removeEventListener('popstate', onNavigateEvent);
     window.removeEventListener('hashchange', onNavigateEvent);
     clearTimeout(debounceTimer);
+    pendingForce = false;
     clearInterval(pollTimer);
   }
 

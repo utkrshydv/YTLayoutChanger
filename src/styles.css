@@ -144,11 +144,11 @@ html[data-ysv-active="true"][data-ysv-collapsed="true"] ytd-watch-flexy:is([is-s
 }
 
 /* Native secondary content is hidden while the sidebar shell is mounted. */
-html[data-ysv-active="true"] #secondary > :not(.ysv-sidebar) {
+html[data-ysv-active="true"] ytd-watch-flexy #secondary > :not(.ysv-sidebar) {
   display: none !important;
 }
 
-html[data-ysv-active="true"] #secondary > .ysv-sidebar {
+html[data-ysv-active="true"] ytd-watch-flexy #secondary > .ysv-sidebar {
   position: relative !important;
   z-index: 1 !important;
   display: flex !important;
@@ -294,7 +294,7 @@ html[data-ysv-resizing="true"] * {
 }
 
 /* Collapsed sidebar rail: keep only the expand button. */
-html[data-ysv-active="true"][data-ysv-collapsed="true"] #secondary > .ysv-sidebar {
+html[data-ysv-active="true"][data-ysv-collapsed="true"] ytd-watch-flexy #secondary > .ysv-sidebar {
   align-items: center;
 }
 
@@ -338,7 +338,7 @@ html[data-ysv-active="true"][data-ysv-collapsed="true"] .ysv-sidebar .ysv-collap
 }
 
 .ysv-sidebar .ysv-panel-scroll,
-html[data-ysv-active="true"] #secondary > #secondary-inner {
+html[data-ysv-active="true"] ytd-watch-flexy #secondary > #secondary-inner {
   scrollbar-width: thin;
   scrollbar-color: var(--ysv-border) transparent;
 }
@@ -356,12 +356,12 @@ html[data-ysv-active="true"] #secondary > #secondary-inner {
 }
 
 .ysv-sidebar .ysv-panel-scroll::-webkit-scrollbar,
-html[data-ysv-active="true"] #secondary > #secondary-inner::-webkit-scrollbar {
+html[data-ysv-active="true"] ytd-watch-flexy #secondary > #secondary-inner::-webkit-scrollbar {
   width: 8px;
 }
 
 .ysv-sidebar .ysv-panel-scroll::-webkit-scrollbar-thumb,
-html[data-ysv-active="true"] #secondary > #secondary-inner::-webkit-scrollbar-thumb {
+html[data-ysv-active="true"] ytd-watch-flexy #secondary > #secondary-inner::-webkit-scrollbar-thumb {
   border-radius: 8px;
   background: var(--ysv-border);
 }
@@ -458,12 +458,12 @@ html[data-ysv-active="true"] #secondary > #secondary-inner::-webkit-scrollbar-th
 }
 
 /* Native comments stay hidden in the left column until loaded/moved. */
-html[data-ysv-active="true"] #primary ytd-comments#comments {
+html[data-ysv-active="true"] ytd-watch-flexy #primary ytd-comments#comments {
   display: none !important;
 }
 
 /* While comments lazy-load, keep them in their native DOM parent and CSS-dock them over the panel. */
-html[data-ysv-active="true"][data-ysv-comments="docking"] #primary ytd-comments#comments {
+html[data-ysv-active="true"][data-ysv-comments="docking"] ytd-watch-flexy #primary ytd-comments#comments {
   display: block !important;
   position: fixed !important;
   top: var(--ysv-dock-top, 0px) !important;
@@ -486,7 +486,7 @@ html[data-ysv-active="true"][data-ysv-comments="docking"] #primary ytd-comments#
 }
 
 /* Native description/comments hosted inside the sidebar. */
-html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="description"] > #description {
+html[data-ysv-active="true"] ytd-watch-flexy #secondary > .ysv-sidebar [data-ysv-slot="description"] > #description {
   display: block !important;
   width: 100% !important;
   max-width: none !important;
@@ -500,7 +500,7 @@ html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="descripti
   box-sizing: border-box !important;
 }
 
-html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="description"] #description-inner {
+html[data-ysv-active="true"] ytd-watch-flexy #secondary > .ysv-sidebar [data-ysv-slot="description"] #description-inner {
   width: auto !important;
   max-width: none !important;
   min-width: 0 !important;
@@ -510,17 +510,17 @@ html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="descripti
 }
 
 /* Chaptered/structured descriptions: let expanders and chapter lists use the sidebar width. */
-html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="description"] #description-inline-expander,
-html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="description"] ytd-structured-description-content-renderer,
-html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="description"] ytd-macro-markers-list-renderer,
-html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="description"] ytd-horizontal-card-list-renderer {
+html[data-ysv-active="true"] ytd-watch-flexy #secondary > .ysv-sidebar [data-ysv-slot="description"] #description-inline-expander,
+html[data-ysv-active="true"] ytd-watch-flexy #secondary > .ysv-sidebar [data-ysv-slot="description"] ytd-structured-description-content-renderer,
+html[data-ysv-active="true"] ytd-watch-flexy #secondary > .ysv-sidebar [data-ysv-slot="description"] ytd-macro-markers-list-renderer,
+html[data-ysv-active="true"] ytd-watch-flexy #secondary > .ysv-sidebar [data-ysv-slot="description"] ytd-horizontal-card-list-renderer {
   width: 100% !important;
   max-width: none !important;
   min-width: 0 !important;
   box-sizing: border-box !important;
 }
 
-html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="comments"] > ytd-comments#comments {
+html[data-ysv-active="true"] ytd-watch-flexy #secondary > .ysv-sidebar [data-ysv-slot="comments"] > ytd-comments#comments {
   display: block !important;
   width: 100% !important;
   max-width: none !important;
@@ -532,7 +532,7 @@ html[data-ysv-active="true"] #secondary > .ysv-sidebar [data-ysv-slot="comments"
 }
 
 /* Live chat and recommendations stay in YouTube's own DOM (never reparent the chat iframe). */
-html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="pending"], [data-ysv-tab="recommended"][data-ysv-related="native"], [data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) #secondary > #secondary-inner {
+html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="pending"], [data-ysv-tab="recommended"][data-ysv-related="native"], [data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) ytd-watch-flexy #secondary > #secondary-inner {
   display: block !important;
   position: absolute !important;
   top: var(--ysv-tabbar-h) !important;
@@ -555,19 +555,19 @@ html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="p
   z-index: 2 !important;
 }
 
-html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) #secondary > #secondary-inner {
+html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) ytd-watch-flexy #secondary > #secondary-inner {
   overflow-y: hidden !important;
 }
 
-html[data-ysv-active="true"][data-ysv-tab="recommended"] #secondary > #secondary-inner > :not(#related) {
+html[data-ysv-active="true"][data-ysv-tab="recommended"] ytd-watch-flexy #secondary > #secondary-inner > :not(#related) {
   display: none !important;
 }
 
-html[data-ysv-active="true"][data-ysv-tab="chat"] #secondary > #secondary-inner > :not(#chat-container) {
+html[data-ysv-active="true"][data-ysv-tab="chat"] ytd-watch-flexy #secondary > #secondary-inner > :not(#chat-container) {
   display: none !important;
 }
 
-html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="pending"], [data-ysv-tab="recommended"][data-ysv-related="native"]) #secondary > #secondary-inner > #related {
+html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="pending"], [data-ysv-tab="recommended"][data-ysv-related="native"]) ytd-watch-flexy #secondary > #secondary-inner > #related {
   display: block !important;
   width: 100% !important;
   max-width: none !important;
@@ -578,11 +578,11 @@ html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="p
   box-sizing: border-box !important;
 }
 
-html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="pending"], [data-ysv-tab="recommended"][data-ysv-related="native"]) #secondary > #secondary-inner > #related :is(yt-related-chip-cloud-renderer, ytd-feed-filter-chip-bar-renderer) {
+html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="pending"], [data-ysv-tab="recommended"][data-ysv-related="native"]) ytd-watch-flexy #secondary > #secondary-inner > #related :is(yt-related-chip-cloud-renderer, ytd-feed-filter-chip-bar-renderer) {
   margin-top: 0 !important;
 }
 
-html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="pending"], [data-ysv-tab="recommended"][data-ysv-related="native"]) #secondary > #secondary-inner > #related > ytd-watch-next-secondary-results-renderer {
+html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="pending"], [data-ysv-tab="recommended"][data-ysv-related="native"]) ytd-watch-flexy #secondary > #secondary-inner > #related > ytd-watch-next-secondary-results-renderer {
   display: flex !important;
   width: 100% !important;
   max-width: none !important;
@@ -592,7 +592,7 @@ html[data-ysv-active="true"]:is([data-ysv-tab="recommended"][data-ysv-related="p
   box-sizing: border-box !important;
 }
 
-html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) #secondary > #secondary-inner > #chat-container {
+html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) ytd-watch-flexy #secondary > #secondary-inner > #chat-container {
   display: block !important;
   width: 100% !important;
   height: 100% !important;
@@ -606,7 +606,7 @@ html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], 
   background: transparent !important;
 }
 
-html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) #secondary > #secondary-inner > #chat-container > ytd-live-chat-frame#chat {
+html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) ytd-watch-flexy #secondary > #secondary-inner > #chat-container > ytd-live-chat-frame#chat {
   display: flex !important;
   flex-direction: column !important;
   width: 100% !important;
@@ -623,7 +623,7 @@ html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], 
   box-sizing: border-box !important;
 }
 
-html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) #secondary > #secondary-inner > #chat-container > ytd-live-chat-frame#chat > iframe#chatframe {
+html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) ytd-watch-flexy #secondary > #secondary-inner > #chat-container > ytd-live-chat-frame#chat > iframe#chatframe {
   flex: 1 1 auto !important;
   display: block !important;
   width: 100% !important;
@@ -635,6 +635,6 @@ html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], 
 }
 
 /* A collapsed sidebar never shows the native chat/recommended overlay. */
-html[data-ysv-active="true"][data-ysv-collapsed="true"] #secondary > #secondary-inner#secondary-inner {
+html[data-ysv-active="true"][data-ysv-collapsed="true"] ytd-watch-flexy #secondary > #secondary-inner#secondary-inner {
   display: none !important;
 }

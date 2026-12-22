@@ -14,6 +14,7 @@
   let layoutSettings = null;
   let dragging = false;
   let fullscreenBound = false;
+  let sidebarRef = null;
 
   const fallbackDefaults = {
     sidebarWidthPct: DEFAULT_WIDTH,
@@ -48,11 +49,11 @@
     });
   }
 
-  function ensureSidebar() {
-    const secondary = document.querySelector(YSV.dom.SELECTORS.secondary);
+  function ensureSidebar(flexy = YSV.dom.getWatchFlexy()) {
+    const secondary = flexy?.querySelector('#secondary') || document.querySelector(YSV.dom.SELECTORS.secondary);
     if (!secondary) return null;
 
-    let sidebar = getSidebar();
+    let sidebar = getSidebar() || sidebarRef;
     if (!sidebar) {
       sidebar = document.createElement('aside');
       sidebar.id = 'ysv-sidebar';
@@ -60,6 +61,7 @@
       sidebar.dataset.ysvSidebar = '';
       sidebar.setAttribute('aria-label', 'SideView sidebar');
     }
+    sidebarRef = sidebar;
     if (sidebar.parentElement !== secondary) {
       secondary.appendChild(sidebar);
     }
@@ -119,11 +121,11 @@
 
   function apply(settings) {
     const flexy = YSV.dom.getWatchFlexy();
-    const secondary = document.querySelector(YSV.dom.SELECTORS.secondary);
-    const columns = document.querySelector(YSV.dom.SELECTORS.columns);
+    const secondary = flexy?.querySelector('#secondary') || null;
+    const columns = flexy?.querySelector('#columns') || null;
     if (!flexy || !secondary || !columns) return false;
 
-    const sidebar = ensureSidebar();
+    const sidebar = ensureSidebar(flexy);
     if (!sidebar) return false;
 
     const previous = layoutSettings;
@@ -147,8 +149,9 @@
     const wasActive = active || root.dataset.ysvActive === 'true';
     active = false;
 
-    const sidebar = getSidebar();
+    const sidebar = getSidebar() || sidebarRef;
     if (sidebar) sidebar.remove();
+    sidebarRef = null;
     unbindFullscreenListener();
     cleanupRootAttrs();
 

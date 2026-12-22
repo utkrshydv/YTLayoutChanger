@@ -401,8 +401,8 @@
     descHome = null;
     descWasCollapsed = null;
 
-    if (desc && desc.isConnected) {
-      if (marker && marker.parentNode) {
+    if (desc) {
+      if (marker && marker.parentNode && marker.isConnected) {
         marker.parentNode.insertBefore(desc, marker);
       } else if (home && home.isConnected) {
         home.appendChild(desc);
@@ -683,7 +683,10 @@
 
   async function ensureComments() {
     if (!mounted || activeTab !== 'comments') return;
-    if (commentsPhase === 'loading') return;
+    if (commentsPhase === 'loading') {
+      updateDockRect();
+      return;
+    }
 
     const existingMoved = commentsMovedEl && commentsMovedEl.isConnected ? commentsMovedEl : null;
     if (
@@ -1007,8 +1010,14 @@
     }
     if (contentObserver) {
       contentObserver.disconnect();
-      const primary = document.querySelector(S.watchMetadata) || document.querySelector(S.primary);
+      const primary = document.querySelector(S.primary) || document.querySelector(S.watchMetadata);
       if (primary) contentObserver.observe(primary, { childList: true, subtree: true });
+      // The description is moved out of ytd-watch-metadata, so observe its new
+      // home too. YouTube can hydrate the description after adoption on cold
+      // SPA navigations, and those mutations are invisible to the metadata node.
+      if (slots.description) {
+        contentObserver.observe(slots.description, { childList: true, subtree: true, characterData: true });
+      }
     }
   }
 
@@ -1054,7 +1063,13 @@
     const el = sidebar || YSV.layout.getSidebar();
     if (!el) return;
 
-    if (mounted && sidebarEl === el && el.isConnected) {
+    if (
+      mounted &&
+      sidebarEl === el &&
+      el.isConnected &&
+      el.querySelector('.ysv-tabbar') &&
+      el.querySelector('.ysv-panels')
+    ) {
       if (settings) lastSettings = settings;
       if (typeof changeHandler === 'function') onTabChange = changeHandler;
       YSV.layout?.decorateSidebar?.(el);
