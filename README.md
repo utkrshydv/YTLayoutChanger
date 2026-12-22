@@ -1,6 +1,6 @@
 # YouTube Layout Changer
 
-A Chrome extension that adds a tabbed sidebar to YouTube watch pages for the description, comments, live chat, and recommended videos.
+A Chrome extension that gives YouTube watch pages a customizable sidebar with two layouts: **Sidebar** and **Split View**.
 
 ## Setup
 
@@ -13,14 +13,19 @@ After changing the extension, reload it from the extensions page and refresh the
 
 ## Screenshots
 
-### Description
-![Description tab](screenshots/description.png)
+### Sidebar
+![Sidebar layout](screenshots/layout1%20-%20sidebar.png)
 
-### Comments
-![Comments tab](screenshots/comments.png)
+### Split View
+![Split View layout](screenshots/layout2%20-%20split%20view.png)
 
-### Live Chat
-![Live Chat tab](screenshots/live%20chat.png)
+## Features
 
-### Recommended
-![Recommended tab](screenshots/recommended.png)
+- Choose between **Sidebar** and **Split View** layouts.
+- Resize the sidebar to fit your comments.
+- Pick a default tab: Description, Comments, Live Chat, or Recommended.
+- Switch between light, dark, and system themes.
+- Collapse the sidebar into a compact button.
+- Remember the last used tab.
+- Use keyboard shortcuts to switch tabs.
+- Keep the native YouTube layout in theater mode.
