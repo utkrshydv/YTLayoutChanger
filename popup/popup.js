@@ -13,6 +13,8 @@ const rememberLastTabToggle = document.getElementById('remember-last-tab');
 const themeSelect = document.getElementById('theme-select');
 const shortcutsToggle = document.getElementById('shortcuts-toggle');
 const resetButton = document.getElementById('reset-settings');
+const layoutClassicBtn = document.getElementById('layout-classic');
+const layoutSplitBtn = document.getElementById('layout-split');
 
 const { state } = YSV;
 
@@ -50,7 +52,8 @@ function renderStatus() {
   dotEl.classList.toggle('active', layoutActive);
   titleEl.textContent = layoutActive ? 'SideView is active' : 'YouTube watch page detected';
   const tabLabel = TAB_LABELS[status.activeTab];
-  const parts = ['Two-column layout'];
+  const isSplit = (settings?.layoutMode || 'classic') === 'split';
+  const parts = [isSplit ? 'Split view' : 'Two-column layout'];
   if (settings?.collapsed && layoutActive) parts.push('Collapsed');
   if (tabLabel) parts.push(`${tabLabel} tab`);
   if (status.videoId) parts.push(status.videoId);
@@ -63,6 +66,14 @@ function renderStatus() {
 
 function renderControls() {
   if (!settings) return;
+  const layoutMode = settings.layoutMode === 'split' ? 'split' : 'classic';
+  layoutClassicBtn.classList.toggle('active', layoutMode === 'classic');
+  layoutClassicBtn.setAttribute('aria-checked', String(layoutMode === 'classic'));
+  layoutSplitBtn.classList.toggle('active', layoutMode === 'split');
+  layoutSplitBtn.setAttribute('aria-checked', String(layoutMode === 'split'));
+  const recOption = defaultTabSelect.querySelector('option[value="recommended"]');
+  if (recOption) recOption.disabled = layoutMode === 'split';
+
   enableToggle.checked = !!settings.enabled;
   const width = Number(settings.sidebarWidthPct) || 35;
   widthRange.value = String(width);
@@ -91,6 +102,8 @@ async function flushWidth() {
 }
 
 enableToggle.addEventListener('change', () => applyPatch({ enabled: enableToggle.checked }));
+layoutClassicBtn.addEventListener('click', () => applyPatch({ layoutMode: 'classic' }));
+layoutSplitBtn.addEventListener('click', () => applyPatch({ layoutMode: 'split' }));
 
 widthRange.addEventListener('input', () => {
   widthValue.textContent = `${Math.round(Number(widthRange.value))}%`;

@@ -20,6 +20,7 @@
   let panels = new Map();
   let slots = {};
   let states = {};
+  let splitRecState = null;
   let activeTab = null;
   let currentVideoId = null;
   let lastSettings = null;
@@ -64,8 +65,15 @@
   };
   let scrollRestoreToken = 0;
 
-  function setState(tab, options) {
-    const state = states[tab];
+  function isSplitView() {
+    return (lastSettings?.layoutMode || root.dataset.ysvLayout) === 'split';
+  }
+
+  function visibleTabs() {
+    return isSplitView() ? TAB_DEFS.filter((tab) => tab.id !== 'recommended') : TAB_DEFS;
+  }
+
+  function applyStateBox(state, options) {
     if (!state) return;
     state.onAction = null;
     if (!options) {
@@ -86,6 +94,36 @@
       state.action.hidden = true;
       state.action.textContent = '';
     }
+  }
+
+  function setState(tab, options) {
+    applyStateBox(states[tab], options);
+    if (tab === 'recommended') {
+      applyStateBox(splitRecState, options);
+    }
+  }
+
+  function createStateBox(id, extraClass = '') {
+    const state = document.createElement('div');
+    state.className = extraClass ? `ysv-state ${extraClass}` : 'ysv-state';
+    state.dataset.ysvState = id;
+    state.hidden = true;
+
+    const title = document.createElement('p');
+    title.className = 'ysv-state-title';
+    const body = document.createElement('p');
+    body.className = 'ysv-state-body';
+    const action = document.createElement('button');
+    action.type = 'button';
+    action.className = 'ysv-state-action';
+    action.hidden = true;
+
+    state.append(title, body, action);
+    const box = { el: state, title, body, action, onAction: null };
+    action.addEventListener('click', () => {
+      if (typeof box.onAction === 'function') box.onAction();
+    });
+    return box;
   }
 
   function buildShell(sidebar) {
@@ -133,39 +171,39 @@
         slots[def.id] = slot;
       }
 
-      const state = document.createElement('div');
-      state.className = 'ysv-state';
-      state.dataset.ysvState = def.id;
-      state.hidden = true;
-
-      const title = document.createElement('p');
-      title.className = 'ysv-state-title';
-      const body = document.createElement('p');
-      body.className = 'ysv-state-body';
-      const action = document.createElement('button');
-      action.type = 'button';
-      action.className = 'ysv-state-action';
-      action.hidden = true;
-
-      state.append(title, body, action);
-      panel.appendChild(state);
+      const box = createStateBox(def.id);
+      panel.appendChild(box.el);
       panelsWrap.appendChild(panel);
       panels.set(def.id, panel);
-      states[def.id] = { el: state, title, body, action, onAction: null };
-
-      action.addEventListener('click', () => {
-        const current = states[def.id];
-        if (current && typeof current.onAction === 'function') current.onAction();
-      });
+      states[def.id] = box;
     }
 
-    sidebar.append(tabbar, panelsWrap);
+    const splitRec = document.createElement('section');
+    splitRec.className = 'ysv-split-rec';
+    splitRec.setAttribute('aria-label', 'Recommended videos');
+
+    const splitHeader = document.createElement('div');
+    splitHeader.className = 'ysv-split-rec-header';
+    splitHeader.textContent = 'Recommended';
+
+    const splitBody = document.createElement('div');
+    splitBody.className = 'ysv-split-rec-body';
+    splitRecState = createStateBox('split-recommended', 'ysv-split-rec-state');
+    splitBody.appendChild(splitRecState.el);
+    splitRec.append(splitHeader, splitBody);
+
+    sidebar.append(tabbar, panelsWrap, splitRec);
     YSV.layout?.decorateSidebar?.(sidebar);
   }
 
   function tabScroller(tab) {
     if (tab === 'description' || tab === 'comments') return slots[tab] || null;
-    if (tab === 'chat' || tab === 'recommended') return document.querySelector(S.secondaryInner);
+    if (tab === 'chat') return document.querySelector(S.secondaryInner);
+    if (tab === 'recommended') {
+      return isSplitView()
+        ? document.querySelector(S.related)
+        : document.querySelector(S.secondaryInner);
+    }
     return null;
   }
 
@@ -213,6 +251,7 @@
     const key = String(event.key || '').toLowerCase();
     const mapped = { d: 'description', c: 'comments', l: 'chat', r: 'recommended' }[key];
     if (mapped) {
+      if (isSplitView() && mapped === 'recommended') return;
       event.preventDefault();
       activateTab(mapped);
       return;
@@ -223,9 +262,10 @@
       return;
     }
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-      const current = TAB_DEFS.findIndex((tab) => tab.id === activeTab);
+      const list = visibleTabs();
+      const current = list.findIndex((tab) => tab.id === activeTab);
       const delta = event.key === 'ArrowRight' ? 1 : -1;
-      const next = TAB_DEFS[(current + delta + TAB_DEFS.length) % TAB_DEFS.length];
+      const next = list[(Math.max(0, current) + delta + list.length) % list.length];
       if (next) {
         event.preventDefault();
         activateTab(next.id);
@@ -253,23 +293,25 @@
       ArrowLeft: -1,
       ArrowUp: -1,
     };
+    const list = visibleTabs();
     let nextIndex = -1;
     if (keyMap[event.key]) {
-      const current = TAB_DEFS.findIndex((tab) => tab.id === activeTab);
-      nextIndex = (current + keyMap[event.key] + TAB_DEFS.length) % TAB_DEFS.length;
+      const current = list.findIndex((tab) => tab.id === activeTab);
+      nextIndex = (Math.max(0, current) + keyMap[event.key] + list.length) % list.length;
     } else if (event.key === 'Home') {
       nextIndex = 0;
     } else if (event.key === 'End') {
-      nextIndex = TAB_DEFS.length - 1;
+      nextIndex = list.length - 1;
     }
     if (nextIndex < 0) return;
     event.preventDefault();
-    activateTab(TAB_DEFS[nextIndex].id, { focus: true });
+    activateTab(list[nextIndex].id, { focus: true });
   }
 
   function activateTab(tab, { focus = false } = {}) {
     if (!mounted) return;
-    const next = VALID_TABS.includes(tab) ? tab : 'description';
+    let next = VALID_TABS.includes(tab) ? tab : 'description';
+    if (isSplitView() && next === 'recommended') next = 'description';
     const prev = activeTab;
     if (prev === next) {
       applyTabPresentation(next, focus);
@@ -956,7 +998,8 @@
 
     root.dataset.ysvRelated = 'pending';
 
-    if (activeTab !== 'recommended') {
+    const recActive = activeTab === 'recommended' || isSplitView();
+    if (!recActive) {
       if (relatedTimer) cancelRelatedWait();
       root.dataset.ysvRelated = 'pending';
       setState('recommended', null);
@@ -974,7 +1017,7 @@
       relatedTimer = setTimeout(() => {
         relatedTimer = 0;
         if (!mounted || gen !== relatedGen) return;
-        if (activeTab === 'recommended' && !relatedIsReady()) {
+        if ((activeTab === 'recommended' || isSplitView()) && !relatedIsReady()) {
           root.dataset.ysvRelated = 'unavailable';
           setState('recommended', relatedUnavailableState());
         }
@@ -985,7 +1028,7 @@
   function handleNativeStructureChange() {
     if (!mounted) return;
     if (activeTab === 'chat' || root.dataset.ysvChat === 'pending') syncChat();
-    if (activeTab === 'recommended' || root.dataset.ysvRelated === 'pending') syncRelated();
+    if (activeTab === 'recommended' || isSplitView() || root.dataset.ysvRelated === 'pending') syncRelated();
   }
 
   function handleContentMutations() {
@@ -1068,12 +1111,22 @@
       sidebarEl === el &&
       el.isConnected &&
       el.querySelector('.ysv-tabbar') &&
-      el.querySelector('.ysv-panels')
+      el.querySelector('.ysv-panels') &&
+      el.querySelector('.ysv-split-rec')
     ) {
       if (settings) lastSettings = settings;
       if (typeof changeHandler === 'function') onTabChange = changeHandler;
+      if (isSplitView() && activeTab === 'recommended') {
+        activeTab =
+          lastSettings?.defaultTab && lastSettings.defaultTab !== 'recommended'
+            ? lastSettings.defaultTab
+            : 'description';
+        root.dataset.ysvTab = activeTab;
+        applyTabPresentation(activeTab, false);
+      }
       YSV.layout?.decorateSidebar?.(el);
       sync();
+      if (commentsDockEl) requestAnimationFrame(updateDockRect);
       return;
     }
 
@@ -1103,12 +1156,13 @@
     keydownHandler = onGlobalKeydown;
     window.addEventListener('keydown', keydownHandler, true);
 
-    const preferred =
+    let preferred =
       lastSettings && lastSettings.rememberLastTab && VALID_TABS.includes(lastSettings.lastTab)
         ? lastSettings.lastTab
         : lastSettings && VALID_TABS.includes(lastSettings.defaultTab)
           ? lastSettings.defaultTab
           : 'description';
+    if (isSplitView() && preferred === 'recommended') preferred = 'description';
     resetTabScroll();
     activeTab = preferred;
     currentVideoId = null;
@@ -1150,6 +1204,7 @@
     panels.clear();
     slots = {};
     states = {};
+    splitRecState = null;
 
     mounted = false;
     sidebarEl = null;

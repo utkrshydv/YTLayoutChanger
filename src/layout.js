@@ -17,6 +17,7 @@
   let sidebarRef = null;
 
   const fallbackDefaults = {
+    layoutMode: 'classic',
     sidebarWidthPct: DEFAULT_WIDTH,
     collapsed: false,
     theme: 'system',
@@ -31,6 +32,7 @@
   function normalizeSettings(raw) {
     const base = { ...fallbackDefaults, ...(YSV.state?.DEFAULT_SETTINGS || {}) };
     const merged = raw && typeof raw === 'object' ? { ...base, ...raw } : base;
+    merged.layoutMode = ['classic', 'split'].includes(merged.layoutMode) ? merged.layoutMode : 'classic';
     merged.sidebarWidthPct = clampWidth(merged.sidebarWidthPct);
     merged.collapsed = !!merged.collapsed;
     merged.theme = ['system', 'light', 'dark'].includes(merged.theme) ? merged.theme : 'system';
@@ -90,6 +92,7 @@
     if (!active || !layoutSettings) return;
     const theme = layoutSettings.theme;
     root.dataset.ysvTheme = theme;
+    root.dataset.ysvLayout = layoutSettings.layoutMode || 'classic';
 
     const pct = clampWidth(layoutSettings.sidebarWidthPct);
     root.style.setProperty(
@@ -160,6 +163,7 @@
 
   function cleanupRootAttrs() {
     delete root.dataset.ysvActive;
+    delete root.dataset.ysvLayout;
     delete root.dataset.ysvTheme;
     delete root.dataset.ysvCollapsed;
     delete root.dataset.ysvResizing;

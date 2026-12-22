@@ -193,8 +193,98 @@ h1 {
 }
 
 .field label,
+.field-label,
 .field-head label {
   font-weight: 550;
+}
+
+.layout-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.layout-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--input);
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.layout-option:hover {
+  background: var(--card);
+}
+
+.layout-option.active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--input));
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.layout-option:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.layout-icon {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2px;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 20px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+}
+
+.layout-icon span {
+  display: block;
+  border-radius: 2px;
+  background: var(--track);
+}
+
+.layout-option.active .layout-icon {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.layout-option.active .layout-icon span {
+  background: color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+.layout-icon-col {
+  display: grid !important;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  background: transparent !important;
+}
+
+.layout-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.layout-name {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.layout-desc {
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.25;
 }
 
 .field-head {

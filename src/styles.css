@@ -300,6 +300,7 @@ html[data-ysv-active="true"][data-ysv-collapsed="true"] ytd-watch-flexy #seconda
 
 html[data-ysv-active="true"][data-ysv-collapsed="true"] .ysv-sidebar .ysv-tabbar,
 html[data-ysv-active="true"][data-ysv-collapsed="true"] .ysv-sidebar .ysv-panels,
+html[data-ysv-active="true"][data-ysv-collapsed="true"] .ysv-sidebar .ysv-split-rec,
 html[data-ysv-active="true"][data-ysv-collapsed="true"] .ysv-sidebar .ysv-resizer {
   display: none !important;
 }
@@ -637,4 +638,158 @@ html[data-ysv-active="true"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], 
 /* A collapsed sidebar never shows the native chat/recommended overlay. */
 html[data-ysv-active="true"][data-ysv-collapsed="true"] ytd-watch-flexy #secondary > #secondary-inner#secondary-inner {
   display: none !important;
+}
+
+/* ---- Layout 2: Split View (upper tabbed panel + lower Recommended section) ---- */
+.ysv-sidebar .ysv-split-rec {
+  display: none;
+}
+
+html[data-ysv-active="true"][data-ysv-layout="split"] {
+  --ysv-split-header-h: 36px;
+}
+
+html[data-ysv-active="true"][data-ysv-layout="split"] .ysv-sidebar .ysv-tab[data-ysv-tab-btn="recommended"],
+html[data-ysv-active="true"][data-ysv-layout="split"] .ysv-sidebar .ysv-panel[data-ysv-panel="recommended"] {
+  display: none !important;
+}
+
+html[data-ysv-active="true"][data-ysv-layout="split"] .ysv-sidebar .ysv-panels {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+html[data-ysv-active="true"][data-ysv-layout="split"] .ysv-sidebar .ysv-split-rec {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  border-top: 1px solid var(--ysv-border);
+  background: var(--ysv-surface);
+}
+
+.ysv-sidebar .ysv-split-rec-header {
+  display: flex;
+  flex: 0 0 var(--ysv-split-header-h, 36px);
+  align-items: center;
+  height: var(--ysv-split-header-h, 36px);
+  padding: 0 12px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--ysv-border);
+  color: var(--ysv-text);
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.ysv-sidebar .ysv-split-rec-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* In Split View, #secondary-inner hosts #chat-container (upper) and #related (lower) simultaneously. */
+html[data-ysv-active="true"][data-ysv-layout="split"]:not([data-ysv-collapsed="true"]) ytd-watch-flexy #secondary > #secondary-inner {
+  display: block !important;
+  position: absolute !important;
+  top: var(--ysv-tabbar-h) !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+html[data-ysv-active="true"][data-ysv-layout="split"] ytd-watch-flexy #secondary > #secondary-inner > :not(#related):not(#chat-container) {
+  display: none !important;
+}
+
+html[data-ysv-active="true"][data-ysv-layout="split"]:not([data-ysv-tab="chat"]) ytd-watch-flexy #secondary > #secondary-inner > #chat-container,
+html[data-ysv-active="true"][data-ysv-layout="split"][data-ysv-chat="none"] ytd-watch-flexy #secondary > #secondary-inner > #chat-container,
+html[data-ysv-active="true"][data-ysv-layout="split"][data-ysv-chat="unavailable"] ytd-watch-flexy #secondary > #secondary-inner > #chat-container {
+  display: none !important;
+}
+
+html[data-ysv-active="true"][data-ysv-layout="split"]:is([data-ysv-tab="chat"][data-ysv-chat="pending"], [data-ysv-tab="chat"][data-ysv-chat="native"]) ytd-watch-flexy #secondary > #secondary-inner > #chat-container {
+  display: block !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: auto !important;
+  height: 50% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  pointer-events: auto !important;
+}
+
+html[data-ysv-active="true"][data-ysv-layout="split"][data-ysv-related="unavailable"] ytd-watch-flexy #secondary > #secondary-inner > #related {
+  display: none !important;
+}
+
+html[data-ysv-active="true"][data-ysv-layout="split"]:is([data-ysv-related="pending"], [data-ysv-related="native"]) ytd-watch-flexy #secondary > #secondary-inner > #related {
+  display: block !important;
+  position: absolute !important;
+  top: calc(50% + var(--ysv-split-header-h, 36px) + 1px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 12px 12px 16px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ysv-border) transparent;
+  box-sizing: border-box !important;
+  pointer-events: auto !important;
+}
+
+html[data-ysv-active="true"][data-ysv-layout="split"]:is([data-ysv-related="pending"], [data-ysv-related="native"]) ytd-watch-flexy #secondary > #secondary-inner > #related::-webkit-scrollbar {
+  width: 8px;
+}
+
+html[data-ysv-active="true"][data-ysv-layout="split"]:is([data-ysv-related="pending"], [data-ysv-related="native"]) ytd-watch-flexy #secondary > #secondary-inner > #related::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: var(--ysv-border);
+}
+
+html[data-ysv-active="true"][data-ysv-layout="split"]:is([data-ysv-related="pending"], [data-ysv-related="native"]) ytd-watch-flexy #secondary > #secondary-inner > #related :is(yt-related-chip-cloud-renderer, ytd-feed-filter-chip-bar-renderer) {
+  margin-top: 0 !important;
+}
+
+html[data-ysv-active="true"][data-ysv-layout="split"]:is([data-ysv-related="pending"], [data-ysv-related="native"]) ytd-watch-flexy #secondary > #secondary-inner > #related > ytd-watch-next-secondary-results-renderer {
+  display: flex !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
 }

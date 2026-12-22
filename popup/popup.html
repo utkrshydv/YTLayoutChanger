@@ -36,6 +36,45 @@
       <h2>Layout &amp; behavior</h2>
 
       <div class="field">
+        <span class="field-label" id="layout-mode-label">Layout</span>
+        <div class="layout-picker" role="radiogroup" aria-labelledby="layout-mode-label">
+          <button
+            type="button"
+            class="layout-option"
+            id="layout-classic"
+            data-layout-mode="classic"
+            role="radio"
+            aria-checked="true"
+          >
+            <span class="layout-icon layout-icon-classic" aria-hidden="true">
+              <span></span><span></span>
+            </span>
+            <span class="layout-meta">
+              <span class="layout-name">Classic Sidebar</span>
+              <span class="layout-desc">All 4 sections in tabs</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="layout-option"
+            id="layout-split"
+            data-layout-mode="split"
+            role="radio"
+            aria-checked="false"
+          >
+            <span class="layout-icon layout-icon-split" aria-hidden="true">
+              <span></span>
+              <span class="layout-icon-col"><span></span><span></span></span>
+            </span>
+            <span class="layout-meta">
+              <span class="layout-name">Split View</span>
+              <span class="layout-desc">Tabs above, Recommended below</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
         <div class="field-head">
           <label for="width-range">Sidebar width</label>
           <output id="width-value" for="width-range">35%</output>

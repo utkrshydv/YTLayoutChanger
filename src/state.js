@@ -7,6 +7,7 @@
 
   const DEFAULT_SETTINGS = Object.freeze({
     enabled: true,
+    layoutMode: 'classic',
     defaultTab: 'description',
     lastTab: 'description',
     rememberLastTab: false,
@@ -17,9 +18,11 @@
   });
 
   const VALID_TABS = Object.freeze(['description', 'comments', 'chat', 'recommended']);
+  const VALID_LAYOUTS = Object.freeze(['classic', 'split']);
 
   function sanitizeSettings(raw) {
     const s = { ...DEFAULT_SETTINGS, ...(raw && typeof raw === 'object' ? raw : {}) };
+    if (!VALID_LAYOUTS.includes(s.layoutMode)) s.layoutMode = DEFAULT_SETTINGS.layoutMode;
     if (!VALID_TABS.includes(s.defaultTab)) s.defaultTab = DEFAULT_SETTINGS.defaultTab;
     if (!VALID_TABS.includes(s.lastTab)) s.lastTab = s.defaultTab;
     s.rememberLastTab = !!s.rememberLastTab;
@@ -70,6 +73,7 @@
   YSV.state = {
     DEFAULT_SETTINGS,
     VALID_TABS,
+    VALID_LAYOUTS,
     sanitizeSettings,
     getSettings,
     saveSettings,
