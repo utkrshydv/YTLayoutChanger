@@ -48,16 +48,24 @@ html[data-ysv-page][data-ysv-theme="light"] {
 }
 
 /* ---- Layout host: YouTube's #columns becomes a 65 / 35 (or custom) grid ---- */
+html[data-ysv-active="true"]:has(ytd-watch-flexy:not([is-single-column]):not([full-bleed-player]):not([theater])),
+html[data-ysv-active="true"]:has(ytd-watch-flexy:not([is-single-column]):not([full-bleed-player]):not([theater])) body {
+  overflow: hidden !important;
+  height: 100vh !important;
+}
+
 html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):not([full-bleed-player]):not([theater]) #columns {
   display: grid !important;
   grid-template-columns: var(--ysv-grid-columns, minmax(0, 65fr) minmax(0, 35fr)) !important;
   column-gap: var(--ysv-gap) !important;
   align-items: start !important;
   width: 100% !important;
+  height: calc(100vh - 56px) !important;
   max-width: none !important;
   min-width: 0 !important;
   margin: 0 !important;
   padding: 0 16px !important;
+  overflow: hidden !important;
   box-sizing: border-box !important;
 }
 
@@ -71,8 +79,12 @@ html[data-ysv-active="true"] ytd-watch-flexy:not([is-single-column]):not([full-b
   width: auto !important;
   max-width: none !important;
   min-width: 0 !important;
+  max-height: calc(100vh - 56px) !important;
   margin: 0 !important;
   padding: 12px 0 0 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: none;
   box-sizing: border-box !important;
 }
 
